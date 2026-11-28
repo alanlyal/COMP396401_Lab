@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 55319641063707059}
   - component: {fileID: 161408619109320294}
   - component: {fileID: 4107738294139742809}
+  - component: {fileID: 8144932688180199871}
   m_Layer: 0
   m_Name: BT_Guard
   m_TagString: Enemy
@@ -156,7 +157,7 @@ MonoBehaviour:
   - rid: 1056179130465517886
   - rid: 1056179130465517887
   - rid: 1056179130465517888
-  - rid: 1056179130465518500
+  - rid: 1056179411478905452
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -191,14 +192,14 @@ MonoBehaviour:
           m_Value1: 16080803223933135363
         Name: HQ
         m_Value: {fileID: 0}
-    - rid: 1056179130465518500
-      type: {class: 'BlackboardVariable`1[[BoolEventChannel, Core]]', ns: Unity.Behavior, asm: Unity.Behavior}
+    - rid: 1056179411478905452
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
-          m_Value0: 8298651215439263844
-          m_Value1: 16120003712000574039
-        Name: BoolEvent
-        m_Value: {fileID: 11400000, guid: 0e01408495f623747b1d52253f7b5ac7, type: 2}
+          m_Value0: 7358031518663803458
+          m_Value1: 16094137213497807439
+        Name: Enemy Reference
+        m_Value: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
 --- !u!114 &4107738294139742809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211,3 +212,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9135f630abfae5a498777e1169307c42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Core::Enemy
+--- !u!114 &8144932688180199871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6344617156490347010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d9bec8a946dfe4d8e95e42cb40a418, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::Guard
+  _dyingDuckSound: {fileID: 8300000, guid: b91ec3752fab7fe49a7c92d6a7f2e22b, type: 3}

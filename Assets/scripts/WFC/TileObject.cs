@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using PlasticPipe.PlasticProtocol.Messages;
+﻿
 using Unity.AI.Navigation;
 using UnityEngine;
-using UnityEngine.AI;
+
 public class TileObject : MonoBehaviour
 {
     [SerializeField] private Renderer target;

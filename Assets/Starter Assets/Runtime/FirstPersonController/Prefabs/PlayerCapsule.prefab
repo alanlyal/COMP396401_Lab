@@ -421,3 +421,5 @@ MonoBehaviour:
   _canonBallPrefab: {fileID: 8386454971214559523, guid: cfee5da37409b7c4e890d0a0a8383048, type: 3}
   _forceMultiplier: 60
   _cooldown: 0.5
+  _soundEvent: {fileID: 11400000, guid: 9c56d956e33b67648a53a0ee3fdac8b5, type: 2}
+  _soundClip: {fileID: 8300000, guid: d1eb9ed4bbd109a49bfeafa8b1909e27, type: 3}

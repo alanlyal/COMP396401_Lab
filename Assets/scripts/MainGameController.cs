@@ -4,10 +4,11 @@ using Unity.Cinemachine;
 
 public class MainGameController : MonoBehaviour
 {
+    [SerializeField] private GameObjectEventChannel _goEvent;
     [SerializeField] private BoolEventChannel _boolEvent;
     [SerializeField] private PlayerDataSO _playerData;
     [SerializeField] private TMP_Text _uiText;
-
+    [SerializeField] private AudioClip _dyingDuckSound;
     [SerializeField] private GameObject _playerPrefab;
     [SerializeField] private GameObject _playerFollowCam;
     [SerializeField] private GameObject _mainCam;
@@ -17,6 +18,7 @@ public class MainGameController : MonoBehaviour
 
     private void OnEnable()
     {
+        _goEvent.OnEventTypeRaised += AudioEvent;
         GameObject playerBody = Instantiate(_playerPrefab, Vector3.zero, Quaternion.identity);
         GameObject playerFollowCam = Instantiate(_playerFollowCam, Vector3.zero, Quaternion.identity);
         playerFollowCam.GetComponent<CinemachineCamera>().Target = new CameraTarget
@@ -24,6 +26,12 @@ public class MainGameController : MonoBehaviour
             TrackingTarget = playerBody.transform.GetChild(0).transform
         };
         Instantiate(_mainCam, Vector3.zero, Quaternion.identity);
+        _goEvent?.RaiseEvent(playerBody);
+
+    }
+    private void OnDisable()
+    {
+        _goEvent.OnEventTypeRaised -= AudioEvent;
     }
 
     private void Update()
@@ -37,9 +45,20 @@ public class MainGameController : MonoBehaviour
             timer = 0f;
         }
     }
-
+ 
     private void UpdateUiText(bool status)
     {
         _uiText.text = _playerData.Status.ToString();
+    }
+    private void AudioEvent(GameObject target, GameObjectEventType eventType)
+    {
+        if (eventType == GameObjectEventType.Death)
+        {
+            AudioSource.PlayClipAtPoint(_dyingDuckSound, target.transform.position);
+        }
+        else if (eventType == GameObjectEventType.SpawnParticle)
+        {
+            Debug.Log("spawn particles");
+        }
     }
 }
