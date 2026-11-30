@@ -406,6 +406,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 55319641063707059, guid: 546c2dce77fd10f4ab787f69175895ef, type: 3}
+      propertyPath: m_BaseOffset
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 161408619109320294, guid: 546c2dce77fd10f4ab787f69175895ef, type: 3}
       propertyPath: managedReferences[1056179130465517888].m_Value
       value: 
@@ -436,7 +440,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7885407573791609501, guid: 546c2dce77fd10f4ab787f69175895ef, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.0000006
+      value: 1.2500006
       objectReference: {fileID: 0}
     - target: {fileID: 7885407573791609501, guid: 546c2dce77fd10f4ab787f69175895ef, type: 3}
       propertyPath: m_LocalPosition.z
@@ -470,6 +474,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8144932688180199871, guid: 546c2dce77fd10f4ab787f69175895ef, type: 3}
+      propertyPath: _graph
+      value: 
+      objectReference: {fileID: -3404171748074161863, guid: 8335cf6a0592b7143805e0c2edcf6d7f, type: 2}
     - target: {fileID: 8144932688180199871, guid: 546c2dce77fd10f4ab787f69175895ef, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -516,7 +524,7 @@ MonoBehaviour:
   _boolEvent: {fileID: 11400000, guid: 0e01408495f623747b1d52253f7b5ac7, type: 2}
   _playerData: {fileID: 11400000, guid: 01f182723d0a690459a6118ad099fb5d, type: 2}
   _uiText: {fileID: 1940413292}
-  _dyingDuckSound: {fileID: 8300000, guid: b91ec3752fab7fe49a7c92d6a7f2e22b, type: 3}
+  _dyingAudioClip: {fileID: 8300000, guid: b91ec3752fab7fe49a7c92d6a7f2e22b, type: 3}
   _playerPrefab: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
   _playerFollowCam: {fileID: 8762286023885395077, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
   _mainCam: {fileID: 9005220659476430823, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}

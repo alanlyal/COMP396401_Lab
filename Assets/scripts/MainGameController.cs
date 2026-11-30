@@ -8,7 +8,7 @@ public class MainGameController : MonoBehaviour
     [SerializeField] private BoolEventChannel _boolEvent;
     [SerializeField] private PlayerDataSO _playerData;
     [SerializeField] private TMP_Text _uiText;
-    [SerializeField] private AudioClip _dyingDuckSound;
+    [SerializeField] private AudioClip _dyingAudioClip;
     [SerializeField] private GameObject _playerPrefab;
     [SerializeField] private GameObject _playerFollowCam;
     [SerializeField] private GameObject _mainCam;
@@ -54,7 +54,7 @@ public class MainGameController : MonoBehaviour
     {
         if (eventType == GameObjectEventType.Death)
         {
-            AudioSource.PlayClipAtPoint(_dyingDuckSound, target.transform.position);
+            AudioSource.PlayClipAtPoint(_dyingAudioClip, target.transform.position);
         }
         else if (eventType == GameObjectEventType.SpawnParticle)
         {
