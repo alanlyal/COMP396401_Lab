@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using Unity.Cinemachine;
 
+
 public class MainGameController : MonoBehaviour
 {
     [SerializeField] private GameObjectEventChannel _goEvent;
@@ -18,7 +19,7 @@ public class MainGameController : MonoBehaviour
 
     private void OnEnable()
     {
-        _goEvent.OnEventTypeRaised += AudioEvent;
+        //_goEvent.OnEventTypeRaised += AudioEvent;
         GameObject playerBody = Instantiate(_playerPrefab, Vector3.zero, Quaternion.identity);
         GameObject playerFollowCam = Instantiate(_playerFollowCam, Vector3.zero, Quaternion.identity);
         playerFollowCam.GetComponent<CinemachineCamera>().Target = new CameraTarget
@@ -27,12 +28,29 @@ public class MainGameController : MonoBehaviour
         };
         Instantiate(_mainCam, Vector3.zero, Quaternion.identity);
         _goEvent?.RaiseEvent(playerBody);
-
+        _goEvent.OnEventTypeRaised += DebugEventLog;
+    }
+    private void DebugEventLog(GameObject go, GameObjectEventType eventType)
+    { 
+        switch (eventType)
+        {
+            case GameObjectEventType.Death:
+                AudioSource.PlayClipAtPoint(_dyingAudioClip, go.transform.position);
+                break;
+            case GameObjectEventType.SpawnParticles:
+                Debug.Log($"[GameObjectEventType] - {go.name} at {go.transform.position} on a event of {eventType} ");
+                break;
+            case GameObjectEventType.None:
+                break;
+        }
     }
     private void OnDisable()
     {
-        _goEvent.OnEventTypeRaised -= AudioEvent;
+        _goEvent.OnEventTypeRaised -= DebugEventLog;
+        
     }
+
+ 
 
     private void Update()
     {
@@ -49,16 +67,5 @@ public class MainGameController : MonoBehaviour
     private void UpdateUiText(bool status)
     {
         _uiText.text = _playerData.Status.ToString();
-    }
-    private void AudioEvent(GameObject target, GameObjectEventType eventType)
-    {
-        if (eventType == GameObjectEventType.Death)
-        {
-            AudioSource.PlayClipAtPoint(_dyingAudioClip, target.transform.position);
-        }
-        else if (eventType == GameObjectEventType.SpawnParticle)
-        {
-            Debug.Log("spawn particles");
-        }
     }
 }

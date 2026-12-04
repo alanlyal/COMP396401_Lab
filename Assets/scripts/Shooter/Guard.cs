@@ -1,6 +1,5 @@
 using Unity.Behavior;
 using UnityEngine;
-
 public class Guard : MonoBehaviour
 {
     [SerializeField] private BehaviorGraph _graph;
@@ -11,13 +10,9 @@ public class Guard : MonoBehaviour
         _graph = GetComponent<BehaviorGraphAgent>().Graph;
         _goEventChannel.OnEventRaised += UpdateGraphReferences;
     }
-
-    private void OnEnable() 
+    private void OnDisable()
     {
-        _goEventChannel.OnEventRaised += UpdateGraphReferences;
-    }
-    private void OnDisable() 
-    { _goEventChannel.OnEventRaised -= UpdateGraphReferences; 
+        _goEventChannel.OnEventRaised -= UpdateGraphReferences;
     }
 
     private void UpdateGraphReferences(GameObject goRef)

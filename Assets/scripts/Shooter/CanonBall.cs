@@ -8,7 +8,7 @@ public class CanonBall : MonoBehaviour
         if (collision.gameObject.GetComponent<Enemy>() != null)
         {
             GameObject enemy = collision.gameObject;
-            _goEvent?.RaiseEvent(enemy, GameObjectEventType.SpawnParticle);
+            _goEvent?.RaiseEvent(enemy, GameObjectEventType.SpawnParticles);
             _goEvent?.RaiseEvent(enemy, GameObjectEventType.Death);
             Destroy(enemy);
         }
